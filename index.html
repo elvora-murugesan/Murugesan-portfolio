@@ -6,6 +6,7 @@
 <title>Murugesan Balasubramanian — AI & Data Science Student | Automation Enthusiast</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Google Fonts: Includes Great Vibes for Cursive Handwriting -->
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,700;0,900;1,700;1,900&family=Space+Grotesk:wght@500;600;700;800;900&display=swap" rel="stylesheet">
 
 <style>
@@ -88,6 +89,7 @@
     gap: 8px;
   }
 
+  /* CURSIVE HANDWRITING "ELVORA" WITH CYAN, RED, BLACK, WHITE */
   .splash-cursive-text {
     font-family: 'Great Vibes', cursive;
     font-size: clamp(64px, 11vw, 115px);
@@ -216,7 +218,9 @@
     100% { transform: rotate(360deg); }
   }
 
-  /* SCROLL REVEAL (DOWNSIDE TO UPSIDE) */
+  /* ========================================================
+     GLOBAL SCROLL-TRIGGERED REVEAL (DOWNSIDE TO UPSIDE)
+     ======================================================== */
   .reveal {
     opacity: 0;
     transform: translateY(42px);
@@ -317,7 +321,7 @@
   }
 
   /* ========================================================
-     HERO VIEWPORT & BACKGROUND VIDEO (FULLY VISIBLE)
+     HERO VIEWPORT & BACKGROUND VIDEO (ZERO OVERLAP)
      ======================================================== */
   .hero-viewport {
     position: relative;
@@ -340,6 +344,7 @@
     z-index: 1;
   }
 
+  /* VIDEO CONTAINER */
   .hero-bg-media {
     position: absolute;
     top: 0; 
@@ -350,18 +355,17 @@
     overflow: hidden;
   }
 
-  /* VIDEO: VISIBLE BY DEFAULT (NO OPACITY: 0 BUG) */
+  /* VIDEO: ANCHORED TO RIGHT TO PREVENT OVERLAP */
   .hero-bg-media video {
     width: 100%; 
     height: 100%;
     object-fit: cover;
-    object-position: 84% center;
+    object-position: 84% center; /* Person is positioned on the right */
     display: block;
     filter: contrast(1.05) brightness(0.96);
-    opacity: 1; /* Instant visibility */
   }
 
-  /* BACKUP IMAGE: SHOWN IF VIDEO FAILS */
+  /* FALLBACK POSTER IMAGE IF VIDEO DELAYED */
   .hero-bg-media img.fallback-poster {
     display: none;
     width: 100%; 
@@ -371,7 +375,7 @@
     filter: contrast(1.05) brightness(0.96);
   }
 
-  /* SCRIM: KEEPS TEXT COMPLETELY READABLE WHILE LEAVING VIDEO CRISP */
+  /* SCRIM GRADIENT: KEEPS TEXT 100% READABLE ON LEFT, LEAVES VIDEO CRISP ON RIGHT */
   .hero-bg-scrim {
     position: absolute;
     inset: 0;
@@ -387,7 +391,9 @@
     z-index: 2;
   }
 
-  /* HERO TEXT CONTAINER (NO OVERLAP) */
+  /* ========================================================
+     HERO TEXT ENTRANCE (DOWNSIDE TO UPSIDE - STRICTLY SEPARATED)
+     ======================================================== */
   .hero-container {
     position: relative;
     z-index: 5;
@@ -397,8 +403,9 @@
     pointer-events: none;
   }
 
+  /* BOUNDED TO MAX 500px SO IT NEVER OVERLAPS THE SUIT */
   .hero-text-block {
-    max-width: min(530px, 46vw);
+    max-width: min(500px, 44vw);
     display: flex;
     flex-direction: column;
     gap: 16px;
@@ -418,6 +425,7 @@
     }
   }
 
+  /* Hero elements enter from downside to upside when hero-active is added */
   .hero-viewport.hero-active .hero-text-block .eyebrow {
     animation: fadeInUp 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.12s both;
   }
@@ -470,7 +478,7 @@
 
   .title-red {
     font-family: 'Playfair Display', serif;
-    font-size: clamp(40px, 5.8vw, 84px);
+    font-size: clamp(38px, 5.4vw, 80px);
     font-weight: 900;
     line-height: 0.92;
     color: var(--red-crimson);
@@ -482,7 +490,7 @@
 
   .title-white {
     font-family: 'Playfair Display', serif;
-    font-size: clamp(32px, 4.6vw, 70px);
+    font-size: clamp(30px, 4.3vw, 66px);
     font-weight: 900;
     line-height: 0.95;
     color: var(--text-white);
@@ -494,7 +502,7 @@
   .hero-tagline {
     font-family: 'Space Grotesk', sans-serif;
     color: #fff;
-    font-size: 16.5px;
+    font-size: 16px;
     font-weight: 600;
     letter-spacing: 0.5px;
     line-height: 1.45;
@@ -504,7 +512,7 @@
     color: var(--text-muted);
     font-size: 14.5px;
     line-height: 1.7;
-    max-width: 480px;
+    max-width: 460px;
   }
 
   .hero-identity-badge {
@@ -1432,13 +1440,13 @@
      ======================================================== */
   @media (max-width: 1180px) and (min-width: 861px) {
     .hero-text-block { 
-      max-width: min(460px, 44vw); 
+      max-width: min(440px, 42vw); 
     }
     .hero-bg-media video { 
       object-position: 88% center; 
     }
-    .title-red { font-size: clamp(36px, 5vw, 68px); }
-    .title-white { font-size: clamp(28px, 4vw, 56px); }
+    .title-red { font-size: clamp(34px, 4.8vw, 68px); }
+    .title-white { font-size: clamp(26px, 3.8vw, 56px); }
   }
 
   @media (max-width: 860px) {
@@ -2178,11 +2186,10 @@
   }
 
   // ========================================================
-  // 2. VIDEO PLAYBACK & INITIALIZATION
+  // 2. VIDEO PLAYBACK INITIALIZATION
   // ========================================================
   function initVideo() {
     if (mainPortraitVideo) {
-      // Force programmatic mute for mobile policy
       mainPortraitVideo.muted = true;
       mainPortraitVideo.defaultMuted = true;
       mainPortraitVideo.playsInline = true;
@@ -2190,12 +2197,10 @@
       const playPromise = mainPortraitVideo.play();
       if (playPromise !== undefined) {
         playPromise.catch(() => {
-          // If autoplay prevented or file not loaded yet, show poster smoothly
           if (fallbackPoster) fallbackPoster.style.display = 'block';
         });
       }
 
-      // If video file cannot be found (404), smoothly show poster image
       mainPortraitVideo.addEventListener('error', () => {
         if (fallbackPoster) fallbackPoster.style.display = 'block';
         mainPortraitVideo.style.display = 'none';
@@ -2210,7 +2215,7 @@
 
   // FIRST-TIME-ONLY DETECTION VIA SESSIONSTORAGE
   window.addEventListener('DOMContentLoaded', () => {
-    initVideo(); // Pre-trigger video stream
+    initVideo();
 
     const introSeen = sessionStorage.getItem('elvora_session_visited');
     if (introSeen) {
