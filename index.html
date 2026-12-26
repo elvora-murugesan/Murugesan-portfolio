@@ -6,7 +6,6 @@
 <title>Murugesan Balasubramanian — AI & Data Science Student | Automation Enthusiast</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Google Fonts: Includes Great Vibes for Cursive Handwriting -->
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,700;0,900;1,700;1,900&family=Space+Grotesk:wght@500;600;700;800;900&display=swap" rel="stylesheet">
 
 <style>
@@ -89,7 +88,6 @@
     gap: 8px;
   }
 
-  /* CURSIVE HANDWRITING "ELVORA" WITH CYAN, RED, BLACK, WHITE */
   .splash-cursive-text {
     font-family: 'Great Vibes', cursive;
     font-size: clamp(64px, 11vw, 115px);
@@ -218,9 +216,7 @@
     100% { transform: rotate(360deg); }
   }
 
-  /* ========================================================
-     GLOBAL SCROLL-TRIGGERED REVEAL (DOWNSIDE TO UPSIDE)
-     ======================================================== */
+  /* SCROLL REVEAL (DOWNSIDE TO UPSIDE) */
   .reveal {
     opacity: 0;
     transform: translateY(42px);
@@ -321,7 +317,7 @@
   }
 
   /* ========================================================
-     HERO VIEWPORT & SEAMLESS BACKGROUND VIDEO (NO OVERLAP)
+     HERO VIEWPORT & BACKGROUND VIDEO (FULLY VISIBLE)
      ======================================================== */
   .hero-viewport {
     position: relative;
@@ -344,7 +340,6 @@
     z-index: 1;
   }
 
-  /* VIDEO CONTAINER */
   .hero-bg-media {
     position: absolute;
     top: 0; 
@@ -355,35 +350,28 @@
     overflow: hidden;
   }
 
-  /* VIDEO STYLING & POSITIONING (ANCHORED TO RIGHT TO PREVENT OVERLAP) */
+  /* VIDEO: VISIBLE BY DEFAULT (NO OPACITY: 0 BUG) */
   .hero-bg-media video {
-    width: 100%; 
-    height: 100%;
-    object-fit: cover;
-    object-position: 84% center; /* Anchors person to right third */
-    display: block;
-    filter: contrast(1.05) brightness(0.96);
-    opacity: 0;
-    transform: scale(1.04);
-    transition: opacity 1s ease, transform 1s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-
-  .hero-bg-media video.video-active {
-    opacity: 1;
-    transform: scale(1);
-  }
-
-  /* FALLBACK IMAGE IF VIDEO BUFFERING */
-  .hero-bg-media img {
     width: 100%; 
     height: 100%;
     object-fit: cover;
     object-position: 84% center;
     display: block;
     filter: contrast(1.05) brightness(0.96);
+    opacity: 1; /* Instant visibility */
   }
 
-  /* SCRIM GRADIENT: PROTECTS TEXT ON LEFT, KEEPS PERSON BRIGHT ON RIGHT */
+  /* BACKUP IMAGE: SHOWN IF VIDEO FAILS */
+  .hero-bg-media img.fallback-poster {
+    display: none;
+    width: 100%; 
+    height: 100%;
+    object-fit: cover;
+    object-position: 84% center;
+    filter: contrast(1.05) brightness(0.96);
+  }
+
+  /* SCRIM: KEEPS TEXT COMPLETELY READABLE WHILE LEAVING VIDEO CRISP */
   .hero-bg-scrim {
     position: absolute;
     inset: 0;
@@ -391,7 +379,7 @@
       linear-gradient(90deg, 
         #060807 0%, 
         rgba(6, 8, 7, 0.95) 28%, 
-        rgba(6, 8, 7, 0.6) 44%, 
+        rgba(6, 8, 7, 0.55) 44%, 
         transparent 64%
       ),
       linear-gradient(180deg, transparent 75%, #060807 100%);
@@ -399,19 +387,16 @@
     z-index: 2;
   }
 
-  /* ========================================================
-     HERO TEXT ENTRANCE (DOWNSIDE TO UPSIDE - STRICTLY SEPARATED)
-     ======================================================== */
+  /* HERO TEXT CONTAINER (NO OVERLAP) */
   .hero-container {
     position: relative;
     z-index: 5;
     width: min(1320px, 92vw);
     margin: 0 auto;
     padding: 140px 0 80px;
-    pointer-events: none; /* Let video under right side remain clean */
+    pointer-events: none;
   }
 
-  /* CONSTRAINED TO MAX 530px / 46vw SO TEXT NEVER OVERLAPS THE PERSON */
   .hero-text-block {
     max-width: min(530px, 46vw);
     display: flex;
@@ -433,7 +418,6 @@
     }
   }
 
-  /* Hero elements enter from downside to upside when hero-active is triggered */
   .hero-viewport.hero-active .hero-text-block .eyebrow {
     animation: fadeInUp 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.12s both;
   }
@@ -1444,9 +1428,8 @@
   }
 
   /* ========================================================
-     RESPONSIVE MEDIA QUERIES (ZERO OVERLAP TUNING)
+     RESPONSIVE MEDIA QUERIES (NO OVERLAP)
      ======================================================== */
-  /* LAPTOPS & MID-SCREENS (861px - 1180px) */
   @media (max-width: 1180px) and (min-width: 861px) {
     .hero-text-block { 
       max-width: min(460px, 44vw); 
@@ -1458,7 +1441,6 @@
     .title-white { font-size: clamp(28px, 4vw, 56px); }
   }
 
-  /* TABLET & MOBILE (< 860px) */
   @media (max-width: 860px) {
     .nav-wrapper { top: 12px; width: 95vw; }
     .navbar { padding: 10px 18px; }
@@ -1481,7 +1463,7 @@
     }
 
     .hero-bg-media video {
-      object-position: center 22%; /* Center person cleanly on mobile */
+      object-position: center 22%;
     }
 
     .hero-bg-scrim {
@@ -1537,9 +1519,7 @@
 </head>
 <body>
 
-<!-- ========================================================
-     CURSIVE "ELVORA" INTRO SPLASH (ZOOM-IN & BREAKS INTO PIECES)
-     ======================================================== -->
+<!-- CURSIVE "ELVORA" INTRO SPLASH -->
 <div id="splashOverlay" class="splash-overlay">
   <canvas id="brickCanvas"></canvas>
   <div class="splash-content" id="splashTextContent">
@@ -1572,7 +1552,6 @@
 
 <!-- HERO SECTION -->
 <section class="hero-viewport" id="heroArea">
-  <!-- SIDE-ONLY BACKGROUND TELEMETRY -->
   <canvas id="circuitCanvas"></canvas>
 
   <!-- BACKGROUND VIDEO REPLACING STATIC PHOTO (NO TEXT OVERLAP) -->
@@ -1582,19 +1561,17 @@
            loop 
            muted 
            playsinline 
+           webkit-playsinline
+           preload="auto"
            poster="portrait.jpg">
       <source src="portrait.mp4" type="video/mp4">
       <source src="video.mp4" type="video/mp4">
-      <!-- Fallback image if video is delayed -->
-      <img id="mainPortrait" 
-           src="portrait.jpg" 
-           onerror="this.onerror=null; this.src='portrait.png';" 
-           alt="Murugesan Balasubramanian">
     </video>
+    <img id="fallbackPoster" class="fallback-poster" src="portrait.jpg" alt="Murugesan Balasubramanian">
     <div class="hero-bg-scrim"></div>
   </div>
 
-  <!-- FOREGROUND TEXT (ENTERS FROM DOWNSIDE TO UPSIDE - BOUNDED TO PREVENT OVERLAP) -->
+  <!-- FOREGROUND TEXT (ENTERS FROM DOWNSIDE TO UPSIDE) -->
   <div class="hero-container" id="heroContent">
     <div class="hero-text-block">
 
@@ -2095,7 +2072,7 @@
 
 <script>
   // ========================================================
-  // 1. CURSIVE "ELVORA" ZOOM & BREAK INTO PIECES (FIRST OPEN ONLY)
+  // 1. CURSIVE "ELVORA" ZOOM & BREAK INTO PIECES
   // ========================================================
   const splashOverlay = document.getElementById('splashOverlay');
   const splashTextContent = document.getElementById('splashTextContent');
@@ -2104,6 +2081,7 @@
   const bCtx = brickCanvas.getContext('2d');
   const heroArea = document.getElementById('heroArea');
   const mainPortraitVideo = document.getElementById('mainPortraitVideo');
+  const fallbackPoster = document.getElementById('fallbackPoster');
 
   function resizeBrickCanvas() {
     brickCanvas.width = window.innerWidth;
@@ -2199,24 +2177,42 @@
     }
   }
 
-  function triggerPageEntrance() {
-    // Activates the downside-to-upside text slide in the hero
-    heroArea.classList.add('hero-active');
-
-    // Activate and play background video smoothly
+  // ========================================================
+  // 2. VIDEO PLAYBACK & INITIALIZATION
+  // ========================================================
+  function initVideo() {
     if (mainPortraitVideo) {
-      mainPortraitVideo.classList.add('video-active');
+      // Force programmatic mute for mobile policy
+      mainPortraitVideo.muted = true;
+      mainPortraitVideo.defaultMuted = true;
+      mainPortraitVideo.playsInline = true;
+
       const playPromise = mainPortraitVideo.play();
       if (playPromise !== undefined) {
-        playPromise.catch(() => {});
+        playPromise.catch(() => {
+          // If autoplay prevented or file not loaded yet, show poster smoothly
+          if (fallbackPoster) fallbackPoster.style.display = 'block';
+        });
       }
+
+      // If video file cannot be found (404), smoothly show poster image
+      mainPortraitVideo.addEventListener('error', () => {
+        if (fallbackPoster) fallbackPoster.style.display = 'block';
+        mainPortraitVideo.style.display = 'none';
+      }, true);
     }
+  }
+
+  function triggerPageEntrance() {
+    heroArea.classList.add('hero-active');
+    initVideo();
   }
 
   // FIRST-TIME-ONLY DETECTION VIA SESSIONSTORAGE
   window.addEventListener('DOMContentLoaded', () => {
-    const introSeen = sessionStorage.getItem('elvora_session_visited');
+    initVideo(); // Pre-trigger video stream
 
+    const introSeen = sessionStorage.getItem('elvora_session_visited');
     if (introSeen) {
       splashOverlay.style.display = 'none';
       triggerPageEntrance();
@@ -2227,7 +2223,7 @@
   });
 
   // ========================================================
-  // 2. SCROLL-TRIGGERED REVEAL (DOWNSIDE TO UPSIDE ON SCROLL)
+  // 3. SCROLL-TRIGGERED REVEAL (DOWNSIDE TO UPSIDE ON SCROLL)
   // ========================================================
   const revealElements = document.querySelectorAll('.reveal');
   const revealObserver = new IntersectionObserver((entries, observer) => {
@@ -2244,7 +2240,7 @@
 
   revealElements.forEach(el => revealObserver.observe(el));
 
-  // 3. MODAL DATA STORE & INTERACTIONS
+  // 4. MODAL DATA STORE & INTERACTIONS
   const modalData = {
     writto: {
       badge: "DESKTOP TOOL / PERSONAL PROJECT",
@@ -2352,7 +2348,7 @@
     }
   }
 
-  // 4. CURSOR PARALLAX (DESKTOP ONLY)
+  // 5. CURSOR PARALLAX (DESKTOP ONLY)
   const glow = document.getElementById('cursorGlow');
   const dot = document.getElementById('cursorDot');
 
@@ -2378,7 +2374,7 @@
   }
 
   // ========================================================
-  // 5. SIDE TELEMETRY CANVAS (ZERO INTERFERENCE ON SUIT/FACE)
+  // 6. SIDE TELEMETRY CANVAS (ZERO INTERFERENCE ON SUIT/FACE)
   // ========================================================
   const canvas = document.getElementById('circuitCanvas');
   const ctx = canvas.getContext('2d');
@@ -2394,7 +2390,6 @@
     if (window.innerWidth <= 860) {
       return (x > canvas.width * 0.25 && x < canvas.width * 0.80 && y > 60 && y < 320);
     } else {
-      // Protects face and upper suit area on right side
       return (x > canvas.width * 0.58 && x < canvas.width * 0.90 && y > canvas.height * 0.06 && y < canvas.height * 0.65);
     }
   }
@@ -2483,7 +2478,7 @@
   }
   renderCircuitTelemetry();
 
-  // 6. CONTACT FORM SUBMISSION WITH CYBER ANIMATION
+  // 7. CONTACT FORM SUBMISSION WITH CYBER ANIMATION
   const contactForm = document.getElementById('contactForm');
   const submitBtn = document.getElementById('submitBtn');
   const formStatus = document.getElementById('formStatus');
