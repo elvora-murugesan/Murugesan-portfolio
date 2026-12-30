@@ -23,3 +23,10 @@ Main files to keep together:
 - portrait.jpg
 - murugesan-3d-mascot.png
 - google05ce2eac41982fdb.html
+
+
+ANIMATED MASCOT UPDATE (2026-12-30)
+- Replaced the single still mascot with murugesan-mascot-loop.webp, a transparent 5-second animation loop.
+- Sequence: seated rest, greeting/pointing pose, presenting the Drop a Message sign, then rest.
+- The speech bubble alternates between HI and DROP A MESSAGE.
+- The existing responsive sizing and mobile contact-card adjustments remain in place.
