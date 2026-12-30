@@ -1879,22 +1879,45 @@
   .contact-mascot {
     position: absolute;
     z-index: 12;
-    width: clamp(112px, 12vw, 154px);
+    width: clamp(150px, 16vw, 205px);
     height: auto;
-    right: 22px;
-    top: -76px;
+    right: 18px;
+    top: -154px;
     display: block;
     pointer-events: none;
-    filter: drop-shadow(0 12px 14px rgba(0,0,0,.5));
-    transform-origin: 50% 100%;
+    filter: drop-shadow(0 14px 18px rgba(0,0,0,.62));
+    transform-origin: 50% 94%;
     animation: mascotHello 5s ease-in-out infinite;
   }
+  /* Small speech bubble alternates on a five-second loop; no form content moves. */
+  .contact-form-card::after {
+    content: "HI! 👋";
+    position: absolute;
+    z-index: 14;
+    right: 166px;
+    top: -82px;
+    padding: 8px 12px;
+    border: 1px solid rgba(0,224,220,.38);
+    border-radius: 13px 13px 3px 13px;
+    color: #42e7e4;
+    background: rgba(5,12,12,.94);
+    box-shadow: 0 8px 24px rgba(0,0,0,.35);
+    font: 700 10px/1.2 'Space Mono', monospace;
+    letter-spacing: 1px;
+    animation: mascotBubble 5s steps(1,end) infinite;
+    pointer-events: none;
+  }
+  @keyframes mascotBubble {
+    0%, 48% { content: "HI! 👋"; opacity: 1; }
+    50%, 98% { content: "DROP A MESSAGE ↓"; opacity: 1; }
+    99%, 100% { opacity: 0; }
+  }
   @keyframes mascotHello {
-    0%, 72%, 100% { transform: translateY(0) rotate(0deg); }
-    78% { transform: translateY(-7px) rotate(-3deg); }
-    84% { transform: translateY(-2px) rotate(3deg); }
-    90% { transform: translateY(-6px) rotate(-2deg); }
-    96% { transform: translateY(0) rotate(0deg); }
+    0%, 68%, 100% { transform: translateY(0) rotate(0deg); }
+    74% { transform: translateY(-8px) rotate(-2deg); }
+    80% { transform: translateY(-3px) rotate(2deg); }
+    86% { transform: translateY(-7px) rotate(-1.5deg); }
+    92% { transform: translateY(0) rotate(0deg); }
   }
 
   @media (max-width: 980px) {
@@ -2012,9 +2035,17 @@
     .contact-info-inner, .contact-form-inner { padding: 30px 22px; }
     .contact-message { font-size: clamp(20px, 5.2vw, 24px); }
     .contact-mascot {
-      width: clamp(104px, 27vw, 132px);
-      right: 12px;
-      top: -67px;
+      width: clamp(112px, 30vw, 145px);
+      right: 8px;
+      top: -104px;
+    }
+    .contact-form-card::after {
+      right: 116px;
+      top: -70px;
+      max-width: 120px;
+      padding: 7px 9px;
+      font-size: 8px;
+      letter-spacing: .5px;
     }
     .contact-form-card { margin-top: 0; }
     .contact-link-item {
@@ -2038,6 +2069,33 @@
     .title-white { font-size: clamp(29px, 8.1vw, 38px); }
     .contact-info-inner, .contact-form-inner { padding-left: 18px; padding-right: 18px; }
     .form-header { padding-right: 78px; }
+  }
+
+
+  /* MOBILE POLISH: prevent cramped cards, clipped controls and horizontal drift. */
+  @media (max-width: 600px) {
+    html, body { max-width: 100%; overflow-x: hidden; }
+    .container { width: calc(100% - 28px); max-width: 100%; }
+    .section { padding-top: 58px; padding-bottom: 58px; }
+    .contact-layout { width: 100%; padding-top: 58px; gap: 28px; }
+    .contact-info-inner, .contact-form-inner { padding: 26px 18px; }
+    .contact-form-card { margin-top: 0; }
+    .contact-mascot { width: clamp(108px, 29vw, 132px); top: -94px; right: 5px; }
+    .contact-form-card::after { right: 104px; top: -64px; max-width: 108px; }
+    .form-header { padding-right: 78px; }
+    .form-row { grid-template-columns: minmax(0, 1fr); }
+    .form-group, .form-input, .form-select, .form-textarea { min-width: 0; max-width: 100%; }
+    .contact-link-item span:first-child { min-width: 0; overflow-wrap: anywhere; }
+    .contact-info-inner h2 { font-size: clamp(29px, 8vw, 36px) !important; }
+  }
+  @media (max-width: 380px) {
+    .container { width: calc(100% - 22px); }
+    .navbar { padding-left: 9px; padding-right: 9px; }
+    .nav-btn { font-size: 7px; padding: 7px 7px; }
+    .logo { max-width: 55%; }
+    .contact-info-inner, .contact-form-inner { padding-left: 15px; padding-right: 15px; }
+    .contact-mascot { width: 105px; top: -84px; }
+    .contact-form-card::after { right: 94px; top: -58px; font-size: 7px; }
   }
 
 </style>
@@ -2473,7 +2531,7 @@
       <!-- RIGHT COLUMN: DROP THE MESSAGE FORM & ANIMATION -->
       <div class="glow-card reveal reveal-delay-2 contact-form-card">
         <div class="border-beam"></div>
-        <img class="contact-mascot" src="./murugesan-3d-mascot.png" alt="3D Murugesan mascot waving and pointing to the message form">
+        <img class="contact-mascot" src="./murugesan-3d-mascot.png" alt="3D Murugesan mascot sitting on the message card, waving and pointing to the form">
         <div class="card-inner contact-form-inner" id="formWrapperCard">
           
           <div class="form-header" id="formHeaderBlock">
